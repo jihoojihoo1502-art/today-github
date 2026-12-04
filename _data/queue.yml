@@ -1,0 +1,88 @@
+# 매일 예약 작업이 위에서부터 하나씩 꺼내 글을 씁니다. 다 쓰면 목록에서 지우고, 비면 새 저장소를 직접 찾아 씁니다.
+- repo: chubin/wttr.in
+  angle: "터미널에 날씨를 그림으로 띄우기"
+  category: 신기한 것
+- repo: microsoft/PowerToys
+  angle: "윈도우를 두 배로 편하게 만드는 마이크로소프트 공식 도구"
+  category: 업무 도구
+- repo: ollama/ollama
+  angle: "명령어 한 줄로 내 PC에서 AI 돌리기"
+  category: AI
+- repo: codecrafters-io/build-your-own-x
+  angle: "Git, 데이터베이스, 게임 엔진을 직접 만들어 보는 튜토리얼 모음"
+  category: 공부
+- repo: kelseyhightower/nocode
+  angle: "아무것도 없는데 별이 수만 개인 저장소"
+  category: 신기한 것
+- repo: localsend/localsend
+  angle: "인터넷 없이 폰과 PC 사이에 파일 보내기"
+  category: 업무 도구
+- repo: openai/whisper
+  angle: "음성을 글로 받아 적는 AI"
+  category: AI
+- repo: public-apis/public-apis
+  angle: "무료로 쓸 수 있는 API 수천 개 모음"
+  category: 공부
+- repo: jart/cosmopolitan
+  angle: "하나의 실행파일이 윈도우, 맥, 리눅스에서 모두 돌아간다"
+  category: 신기한 것
+- repo: Stirling-Tools/Stirling-PDF
+  angle: "PDF 작업을 전부 무료로, 내 서버에서"
+  category: 업무 도구
+- repo: ggml-org/llama.cpp
+  angle: "일반 PC에서 대형 언어모델을 돌리게 만든 핵심 엔진"
+  category: AI
+- repo: jlevy/the-art-of-command-line
+  angle: "터미널을 잘 쓰는 법, 한 페이지 요약"
+  category: 공부
+- repo: mxgmn/WaveFunctionCollapse
+  angle: "작은 그림 하나로 끝없는 지도를 만드는 알고리즘"
+  category: 신기한 것
+- repo: excalidraw/excalidraw
+  angle: "손그림 느낌의 화이트보드"
+  category: 업무 도구
+- repo: open-webui/open-webui
+  angle: "내 PC의 AI를 ChatGPT 같은 화면으로"
+  category: AI
+- repo: sindresorhus/awesome
+  angle: "깃허브의 지도, awesome 리스트의 리스트"
+  category: 공부
+- repo: 996icu/996.ICU
+  angle: "깃허브에서 시작된 노동 운동"
+  category: 신기한 것
+- repo: n8n-io/n8n
+  angle: "반복 업무를 블록 연결로 자동화"
+  category: 업무 도구
+- repo: comfyanonymous/ComfyUI
+  angle: "이미지 생성 AI를 블록 조립하듯 설계하기"
+  category: AI
+- repo: kamranahmedse/developer-roadmap
+  angle: "개발 직군별 학습 로드맵"
+  category: 공부
+- repo: torvalds/linux
+  angle: "리누스 토르발스의 리눅스 커널"
+  category: 신기한 것
+- repo: immich-app/immich
+  angle: "구글 포토를 대신하는 내 사진 서버"
+  category: 업무 도구
+- repo: AUTOMATIC1111/stable-diffusion-webui
+  angle: "이미지 생성 AI 붐을 연 웹 화면"
+  category: AI
+- repo: EbookFoundation/free-programming-books
+  angle: "무료 프로그래밍 책, 한국어 자료도 있어요"
+  category: 공부
+- repo: yt-dlp/yt-dlp
+  angle: "영상과 음성을 내려받는 명령줄 도구"
+  category: 업무 도구
+- repo: Significant-Gravitas/AutoGPT
+  angle: "스스로 계획하고 실행하는 AI 에이전트의 원조"
+  category: AI
+- repo: donnemartin/system-design-primer
+  angle: "대규모 시스템 설계 교과서"
+  category: 공부
+- repo: AppFlowy-IO/AppFlowy
+  angle: "노션을 대신하는 오픈소스 메모·업무 앱"
+  category: 업무 도구
+- repo: practical-tutorials/project-based-learning
+  angle: "만들면서 배우는 튜토리얼 모음"
+  category: 공부

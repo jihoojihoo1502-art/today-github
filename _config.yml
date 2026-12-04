@@ -1,0 +1,15 @@
+title: 오늘의 깃허브
+description: 깃허브에서 찾은 신기하고 쓸모 있는 저장소를 하루에 하나씩 소개합니다.
+lang: ko
+timezone: Asia/Seoul
+theme: minima
+permalink: /:year/:month/:day/:title/
+# 날짜가 미래인 글은 그날이 될 때까지 공개하지 않습니다 (매일 예약 빌드로 공개됨)
+future: false
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - WRITING_GUIDE.md
+  - Gemfile
