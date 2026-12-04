@@ -1,0 +1,6 @@
+{
+  "name": "today-github-writer",
+  "version": "0.1.0",
+  "description": "'오늘의 깃허브' 블로그에 매일 신기한 깃허브 저장소 소개 글을 써서 올리는 플러그인",
+  "author": { "name": "jihoojihoo1502-art" }
+}
