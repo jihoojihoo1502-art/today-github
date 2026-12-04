@@ -18,9 +18,9 @@ today-github 저장소 폴더에서:
 ```
 /today-post                       # 소재 목록 맨 위 저장소로 작성
 /today-post chubin/wttr.in        # 저장소 지정
-/naver-post                       # 오늘 글을 크롬으로 네이버 블로그에 발행
+/naver-post                       # 오늘 글을 네이버 블로그에 자동 발행
 ```
 
-`/naver-post`는 Claude in Chrome 확장과 크롬의 네이버 로그인, `naver/config.json`(블로그 아이디)이 필요해요. 네이버는 공식 글쓰기 API가 없어 화면을 조작해 올리므로, 자동 게시를 어뷰징으로 보고 계정을 제한할 위험이 있어요.
+`/naver-post`는 플러그인에 든 브라우저 스크립트로 네이버에 발행해요(크롬 확장 불필요). 처음 한 번 `/naver-post login`으로 뜨는 창에서 직접 로그인하고, `naver/config.json`에 블로그 아이디를 넣어 두면 돼요. 네이버는 공식 글쓰기 API가 없어 화면을 조작해 올리므로, 자동 게시를 어뷰징으로 보고 계정을 제한할 위험이 있어요.
 
-매일 자동으로 돌리려면 Claude 예약 작업에 "today-github 저장소에서 /today-post 실행"을 매일 오전 9시로 걸어 두면 됩니다. 네이버까지 자동으로 올리려면 크롬이 있는 PC의 Claude 데스크톱 앱 예약 작업에서 "/today-post 후 /naver-post"를 실행하세요.
+매일 자동으로 돌리려면 Claude 예약 작업에 "today-github 저장소에서 /today-post 실행"을 매일 오전 9시로 걸어 두면 됩니다. 네이버까지 자동으로 올리려면 내 PC의 Claude 데스크톱 앱 예약 작업에서 "/today-post 후 /naver-post"를 실행하세요.

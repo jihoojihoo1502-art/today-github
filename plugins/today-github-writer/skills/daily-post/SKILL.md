@@ -41,4 +41,4 @@ today-github 저장소 루트에서 실행합니다. 날짜는 항상 한국 시
 4. 사용자에게 글 제목, 블로그 주소, 네이버용 파일 경로를 짧게 알려 줍니다.
 
 ## 6. 네이버 자동 발행 (선택)
-`naver/config.json`이 있고 Claude in Chrome 도구를 쓸 수 있으면 `naver-publish` 스킬로 이어서 네이버에 발행합니다.
+`naver/config.json`이 있고 네이버 로그인 세션이 저장돼 있으면 `naver-publish` 스킬로 이어서 네이버에 발행합니다.

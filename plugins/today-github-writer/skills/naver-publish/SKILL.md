@@ -1,39 +1,45 @@
 ---
 name: naver-publish
-description: "'오늘의 깃허브' 글(naver/ 폴더의 .txt)을 Claude in Chrome으로 사용자의 네이버 블로그에 자동으로 작성·발행할 때 사용합니다."
+description: "'오늘의 깃허브' 글(naver/ 폴더의 .txt)을 플러그인에 든 Playwright 스크립트로 네이버 블로그에 자동 발행할 때 사용합니다. 크롬 확장은 필요 없습니다."
 ---
 
 # 네이버 블로그 자동 발행
 
-네이버는 공식 글쓰기 API를 종료했기 때문에, 사용자의 크롬(Claude in Chrome 확장)에서 사람이 하듯 글쓰기 화면을 조작해 올립니다.
+네이버는 공식 글쓰기 API를 종료했기 때문에, 플러그인에 들어 있는 스크립트
+`${CLAUDE_PLUGIN_ROOT}/scripts/naver-post.mjs`가 브라우저(Playwright)로 글쓰기 화면을 조작해 발행합니다.
+크롬 확장(Claude in Chrome)은 쓰지 않습니다.
 
-## 미리 필요한 것
-- 사용자 PC의 크롬에 Claude in Chrome 확장이 설치돼 있고, 크롬에서 네이버에 **이미 로그인**돼 있어야 합니다.
-- 저장소 루트의 `naver/config.json`:
-  ```json
-  { "blog_id": "네이버블로그아이디", "category": "오늘의 깃허브", "visibility": "public" }
-  ```
-  파일이 없으면 사용자에게 블로그 아이디만 물어 만들고 시작합니다.
+## 처음 한 번 준비
+1. 스크립트 의존성 설치 (`node_modules`가 없을 때만):
+   ```bash
+   npm install --prefix "${CLAUDE_PLUGIN_ROOT}/scripts"
+   ```
+   PC에 크롬이 설치돼 있으면 그대로 씁니다. 크롬이 없으면 `npx --prefix "${CLAUDE_PLUGIN_ROOT}/scripts" playwright install chromium`도 실행합니다.
+2. 저장소 루트에 `naver/config.json`이 없으면 사용자에게 블로그 아이디를 물어 만듭니다.
+   ```json
+   { "blog_id": "네이버블로그아이디", "category": "오늘의 깃허브", "visibility": "public" }
+   ```
+3. 로그인 세션 저장: 사용자에게 "브라우저 창이 열리면 직접 로그인해 주세요"라고 알린 뒤 실행합니다.
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/naver-post.mjs" login
+   ```
+   비밀번호나 인증번호를 사용자에게 묻거나 대신 입력하지 않습니다. 세션은 `~/.today-github/naver-profile`에 쿠키로만 남습니다.
 
-## 지켜야 할 규칙
-- 비밀번호, 인증번호는 절대 입력하거나 묻지 않습니다. 로그인 화면이나 보안문자(캡차), 2단계 인증이 나오면 즉시 멈추고 사용자에게 직접 처리해 달라고 합니다.
-- 하루 한 편만 올립니다. 올리기 전에 블로그 글 목록에서 같은 제목이 이미 있는지 확인하고, 있으면 올리지 않습니다.
-- 알림창(alert/confirm)을 띄우는 버튼은 피합니다. 임시저장 글 불러오기 팝업이 뜨면 "취소"를 누릅니다.
-- 2~3번 시도해도 화면 요소를 못 찾으면 멈추고 스크린샷과 함께 사용자에게 알립니다.
+## 발행
+1. `naver/YYYY-MM-DD-*.txt`가 있는지 확인합니다. 없으면 `daily-post` 스킬로 먼저 만듭니다.
+2. 처음 몇 번은 `--dry-run --headed`로 화면을 보며 확인하는 것을 권합니다.
+3. 실행:
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/naver-post.mjs" post naver/YYYY-MM-DD-슬러그.txt
+   ```
+4. 결과 처리:
+   - `✓ 발행했어요: 주소` → `naver/published.json`이 갱신됐으니 커밋·푸시하고 사용자에게 주소를 알려 줍니다.
+   - `• 같은 제목의 글이 이미 있어서` → 아무것도 하지 않습니다.
+   - 종료 코드 2 (로그인 만료, 보안 확인) → 사용자에게 `login`을 다시 해 달라고 알리고 멈춥니다.
+   - 그 밖의 실패 → 출력된 스크린샷 경로를 읽어 원인을 보고, 한 번만 다시 시도합니다. 또 실패하면 멈추고 스크린샷과 함께 알립니다. 반복 시도하지 않습니다(계정 제한 위험).
 
-## 순서
-1. **글 준비**: `naver/YYYY-MM-DD-*.txt`를 읽습니다. 첫 줄이 제목, 마지막 `#` 줄이 태그, 나머지가 본문입니다. 없으면 `daily-post` 스킬로 먼저 만듭니다.
-2. **도구 불러오기**: Claude in Chrome 도구를 한 번에 불러오고(`tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `computer`, `find`, `read_page`, `form_input`), `tabs_context_mcp`로 탭 상황을 본 뒤 **새 탭**을 엽니다.
-3. **글쓰기 화면 열기**: `https://blog.naver.com/{blog_id}?Redirect=Write` 로 이동합니다. 로그인 화면이 나오면 멈춥니다. 스마트에디터 ONE이 뜰 때까지 기다립니다(편집기는 iframe 안에 있을 수 있습니다).
-4. **제목 입력**: "제목" 자리 표시가 있는 영역을 클릭하고 제목을 입력합니다.
-5. **본문 입력**: 본문 영역("본문에 #을 이용하여 태그를 사용해보세요" 등)을 클릭하고 본문을 문단 단위로 입력합니다. `■ ` 소제목 줄은 입력 후 편집기의 "소제목" 서식을 적용해도 좋습니다. 코드 블록은 일반 문단으로 넣어도 됩니다.
-6. **발행 설정**: 오른쪽 위 **발행** 버튼을 누르면 설정 창이 열립니다.
-   - 카테고리: `config.category`가 있으면 선택(없으면 그대로)
-   - 태그: 태그 입력란에 `#` 없이 하나씩 입력하고 Enter
-   - 공개 설정: `config.visibility`(public이면 "전체공개")
-7. **발행**: 설정 창 아래의 **발행** 버튼을 누릅니다.
-8. **확인**: 발행된 글 주소(`https://blog.naver.com/{blog_id}/글번호`)로 이동했는지 확인하고, 제목이 맞는지 페이지에서 읽어 확인합니다.
-9. **기록**: `naver/published.json`에 `{"date": "...", "title": "...", "url": "..."}`를 추가하고 커밋·푸시합니다. 사용자에게 발행 주소를 알려 줍니다.
-
-## 매일 자동으로 돌리기
-크롬은 사용자 PC에 있으므로, 클라우드 예약 작업이 아니라 **사용자 PC의 Claude 데스크톱 앱 예약 작업**에서 돌려야 합니다. 예약 작업 내용 예: "today-github 폴더에서 /today-post 실행 후 /naver-post 실행". 그 시간에 PC와 크롬이 켜져 있어야 합니다.
+## 한계와 주의
+- 네이버 화면 구조가 바뀌면 스크립트의 선택자를 고쳐야 합니다.
+- 자동 게시는 네이버가 어뷰징으로 보고 계정을 제한할 수 있습니다. 하루 한 편만 올립니다.
+- 클라우드 서버에서 실행하면 해외 IP로 보여 로그인 보안 확인이 자주 뜹니다. 사용자 PC의 Claude Code에서 실행하세요.
+- 매일 자동으로 돌리려면 그 PC의 Claude 데스크톱 앱 예약 작업에 "today-github 폴더에서 /today-post 후 /naver-post 실행"을 걸어 둡니다.
