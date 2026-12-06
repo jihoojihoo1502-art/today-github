@@ -1,0 +1,60 @@
+name: 블로그 매니저 exe 빌드
+
+on:
+  push:
+    branches: [blog-manager]
+    paths:
+      - "apps/blog-manager/**"
+      - ".github/workflows/build-blog-manager.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/blog-manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+      - name: exe 만들기
+        run: >
+          pyinstaller --noconfirm --onefile --windowed
+          --name GithubBalgulNote
+          --add-data "resources;resources"
+          --collect-data playwright
+          --hidden-import core.naver_publisher
+          app.py
+      - name: exe 자체 점검 (이미지 생성, Edge 캡처)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\GithubBalgulNote.exe -ArgumentList "--selftest","$env:RUNNER_TEMP\selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or -not (Test-Path "$env:RUNNER_TEMP\selftest\selftest.txt")) {
+            Get-Content "$env:RUNNER_TEMP\selftest\selftest-error.txt" -ErrorAction SilentlyContinue
+            throw "selftest failed: $($p.ExitCode)"
+          }
+          Get-ChildItem "$env:RUNNER_TEMP\selftest"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GithubBalgulNote-exe
+          path: |
+            apps/blog-manager/dist/GithubBalgulNote.exe
+            ${{ runner.temp }}/selftest/*.png
+      - name: 릴리스에 올리기
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(python -c "import re;print(re.search(r'VERSION = \"(.+?)\"', open('app.py',encoding='utf-8').read()).group(1))")
+          TAG="blog-manager-v$VER-build${{ github.run_number }}"
+          gh release create "$TAG" dist/GithubBalgulNote.exe \
+            --target "${{ github.sha }}" --prerelease \
+            --title "깃허브 발굴노트 블로그 매니저 $VER (빌드 ${{ github.run_number }})" \
+            --notes "Windows용 실행 파일. 내려받아 실행하세요. 사용법은 apps/blog-manager/README.md 참고."

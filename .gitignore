@@ -4,3 +4,8 @@ _site/
 Gemfile.lock
 node_modules/
 naver/published.json
+
+__pycache__/
+apps/blog-manager/build/
+apps/blog-manager/dist/
+*.spec

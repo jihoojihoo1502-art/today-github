@@ -1,0 +1,5 @@
+anthropic>=2.17,<3
+playwright>=1.48
+pillow>=10
+requests>=2.31
+pyinstaller>=6.10
